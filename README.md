@@ -11,6 +11,12 @@ Windows 10 ve 11 (x64) için çevrimdışı çalışan masaüstü duvar kâğıd
 
 [v1.5.2 sürüm notları](https://github.com/Muhammed-Ali-Ktr/Backplan/releases/tag/v1.5.2)
 
+## Ek duvar kâğıtları
+
+[53 duvar kâğıdını ZIP olarak indir](https://github.com/Muhammed-Ali-Ktr/Backplan-Wallpapers/releases/download/v1.0.0/Backplan-Wallpapers.zip) · [Koleksiyona göz at](https://github.com/Muhammed-Ali-Ktr/Backplan-Wallpapers)
+
+Koleksiyonda 40 yatay, 10 dikey ve 3 kare görsel var. ZIP’i çıkardıktan sonra görselleri Backplan penceresine sürükleyebilir veya **Görsel yükle** düğmesiyle seçebilirsiniz.
+
 ## Ekran görüntüleri
 
 ### Ana Sayfa
