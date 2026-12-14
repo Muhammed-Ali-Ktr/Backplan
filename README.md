@@ -2,14 +2,14 @@
 
 Windows 10 ve 11 (x64) için çevrimdışı çalışan masaüstü duvar kâğıdı yöneticisi. ZİFT Studio adına Muhammet Ali Kıtır tarafından geliştirilmiştir. Herkese açık paket ilk açılışta beş örnek duvar kâğıdı ekler.
 
-## Backplan v1.5.0 indir
+## Backplan v1.5.1 indir
 
 | Windows x64 | İndirme |
 | --- | --- |
-| Kurulumlu sürüm | [Backplan-Setup.exe](https://github.com/Muhammed-Ali-Ktr/Backplan/releases/download/v1.5.0/Backplan-Setup.exe) |
-| Taşınabilir sürüm | [Backplan.exe](https://github.com/Muhammed-Ali-Ktr/Backplan/releases/download/v1.5.0/Backplan.exe) |
+| Kurulumlu sürüm | [Backplan-Setup.exe](https://github.com/Muhammed-Ali-Ktr/Backplan/releases/download/v1.5.1/Backplan-Setup.exe) |
+| Taşınabilir sürüm | [Backplan.exe](https://github.com/Muhammed-Ali-Ktr/Backplan/releases/download/v1.5.1/Backplan.exe) |
 
-[v1.5.0 sürüm notları](https://github.com/Muhammed-Ali-Ktr/Backplan/releases/tag/v1.5.0)
+[v1.5.1 sürüm notları](https://github.com/Muhammed-Ali-Ktr/Backplan/releases/tag/v1.5.1)
 
 ## Ekran görüntüleri
 
@@ -39,7 +39,7 @@ Kurulum istemiyorsanız `dist/Backplan.exe` taşınabilir sürümünü doğrudan
 ## Kullanım
 
 - **Görsel yükle** düğmesiyle dosya seçin veya görselleri pencereye bırakın. Bir klasörün tamamını **Ayarlar → Klasörden içe aktar** üzerinden ekleyebilirsiniz.
-- Ana Sayfa’da **Yatay**, **Dikey** ve **Kare** seçeneklerinden birini seçin. **Dikey** grubu portre konumundaki monitörlere uygun görselleri gösterir. **Kategori** menüsü seçtiğiniz yönü bir görsel temasıyla daraltır.
+- Ana Sayfa ilk açılışta **Yatay** görselleri gösterir. **Dikey**, **Kare** ve **Tümü** seçenekleriyle diğer görselleri açabilirsiniz. **Kategori** menüsü seçtiğiniz yönü bir görsel temasıyla daraltır.
 - Kartın resmine tıklayarak boyutu ve çözünürlüğü görebilirsiniz. **Uygula** ile hedef ekranı ve o ekrana ait yerleşimi seçin. Son kullanılan yerleşim her ekran için ayrı saklanır. **Geçmiş** sayfasından aynı görseli yeniden uygulayabilirsiniz.
 - **Doldur** modunda çerçeveyi sürükleyerek ya da ok tuşlarıyla taşıyarak görünmesini istediğiniz bölgeyi seçin. **Yakınlaştır** çerçeveyi küçültür ve monitörün oranını korur. **Sığdır** görselin tamamını gösterir.
 - **Monitördeki görünüm** panelinde sonucu uygulamadan önce izleyin. Kırpma, yakınlaştırma, yerleşim ve monitör seçimleri önizlemeyi anında günceller.
@@ -64,7 +64,7 @@ Kişisel koleksiyon `assets/catalog/catalog.json` ile mevcutsa `npm run dist:loc
 ## GitHub yayını
 
 1. Bir GitHub deposu oluşturun ve kaynak dosyaları, kökteki `LICENSE` ve `ASSET-NOTICES.md` ile birlikte ekleyin. `.gitignore` kişisel görselleri, bağımlılıkları ve derleme çıktılarını dışarıda bırakır.
-2. Sürüm için `v1.5.0` etiketiyle bir GitHub Release oluşturun. `npm run dist` ile üretilen `dist/Backplan-Setup.exe` ve `dist/Backplan.exe` dosyalarını Release’e ekleyin.
+2. Yeni sürümün etiketiyle bir GitHub Release oluşturun. `npm run dist` ile üretilen `dist/Backplan-Setup.exe` ve `dist/Backplan.exe` dosyalarını Release’e ekleyin.
 3. Bir katkı önermek için bir Issue veya Pull Request açabilirsiniz.
 
 ## Lisans

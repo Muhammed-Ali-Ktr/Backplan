@@ -4,7 +4,7 @@ const state = {
   bannerIndex: 0,
   modalId: null,
   showAll: false,
-  orientation: "all",
+  orientation: "landscape",
   wallpaperRequest: null,
 };
 
@@ -143,11 +143,14 @@ function renderCategories(items) {
   els.categoryFilter.value = categories.includes(selected) ? selected : "all";
 }
 
-function fillGroupedLibrary(items, groupBy) {
+function fillGroupedLibrary(items, groupBy, order) {
   els.homeGrid.classList.remove("grid");
   els.homeGrid.replaceChildren();
   els.homeEmpty.classList.toggle("hidden", items.length > 0);
-  for (const [label, group] of Object.entries(Object.groupBy(items, groupBy))) {
+  const groups = Object.groupBy(items, groupBy);
+  for (const label of order || Object.keys(groups)) {
+    const group = groups[label];
+    if (!group) continue;
     const section = document.createElement("section");
     section.className = "collection-group";
     const heading = document.createElement("h4");
@@ -290,21 +293,23 @@ function render() {
     (orientation === "all" || orientationOf(item) === orientation) &&
     (category === "all" || categoryOf(item) === category));
   const searching = Boolean(els.search.value.trim()) || els.filterType.value !== "all";
-  const filtered = searching || orientation !== "all" || category !== "all";
-  const fullLibrary = filtered || state.showAll || els.sortBy.value !== "newest";
+  const filtered = searching || category !== "all";
+  const fullLibrary = filtered || orientation !== "landscape" || state.showAll || els.sortBy.value !== "newest";
   document.getElementById("homeHeading").textContent = searching ? "Arama sonuçları" :
-    orientation !== "all" ? `${orientationLabels[orientation]} duvar kâğıtları` :
-      fullLibrary ? "Kütüphane" : "Öne Çıkanlar";
-  document.getElementById("seeAllBtn").hidden = filtered || results.length <= 6;
+    !fullLibrary ? "Öne Çıkanlar" :
+      orientation === "all" ? "Kütüphane" : `${orientationLabels[orientation]} duvar kâğıtları`;
+  document.getElementById("seeAllBtn").hidden =
+    filtered || orientation !== "landscape" || els.sortBy.value !== "newest" || results.length <= 6;
   document.getElementById("seeAllBtn").textContent = state.showAll ? "Öne çıkanlara dön" : "Tümünü Gör →";
-  document.getElementById("homeEmptyTitle").textContent = filtered ? "Eşleşen duvar kâğıdı yok" : "Henüz duvar kâğıdı yok";
-  els.homeEmpty.querySelector("p").hidden = filtered;
-  document.getElementById("emptyImport").hidden = filtered;
+  const noMatches = filtered || (items.length > 0 && orientation !== "all");
+  document.getElementById("homeEmptyTitle").textContent = noMatches ? "Eşleşen duvar kâğıdı yok" : "Henüz duvar kâğıdı yok";
+  els.homeEmpty.querySelector("p").hidden = noMatches;
+  document.getElementById("emptyImport").hidden = noMatches;
   els.homeGrid.classList.toggle("portraits", orientation === "portrait");
   const grouped = fullLibrary && !searching && els.sortBy.value === "newest";
   if (grouped) {
     const groupBy = orientation === "all" ? (item) => orientationLabels[orientationOf(item)] : categoryOf;
-    fillGroupedLibrary(results, groupBy);
+    fillGroupedLibrary(results, groupBy, orientation === "all" ? Object.values(orientationLabels) : null);
   } else {
     els.homeGrid.classList.add("grid");
     fillGrid(els.homeGrid, fullLibrary ? results : results.slice(0, 6), els.homeEmpty);
@@ -669,6 +674,7 @@ els.categoryFilter.addEventListener("change", render);
 els.orientationFilters.addEventListener("click", (event) => {
   const button = event.target.closest("button[data-orientation]");
   if (!button) return;
+  if (state.orientation !== button.dataset.orientation) state.showAll = false;
   state.orientation = button.dataset.orientation;
   for (const control of els.orientationFilters.querySelectorAll("button")) {
     control.setAttribute("aria-pressed", String(control === button));
