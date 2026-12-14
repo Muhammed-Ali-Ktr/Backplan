@@ -2,6 +2,31 @@
 
 Windows 10 ve 11 (x64) için çevrimdışı çalışan masaüstü duvar kâğıdı yöneticisi. ZİFT Studio adına Muhammet Ali Kıtır tarafından geliştirilmiştir. Herkese açık paket ilk açılışta beş örnek duvar kâğıdı ekler.
 
+## Backplan v1.5.0 indir
+
+| Windows x64 | İndirme |
+| --- | --- |
+| Kurulumlu sürüm | [Backplan-Setup.exe](https://github.com/Muhammed-Ali-Ktr/Backplan/releases/download/v1.5.0/Backplan-Setup.exe) |
+| Taşınabilir sürüm | [Backplan.exe](https://github.com/Muhammed-Ali-Ktr/Backplan/releases/download/v1.5.0/Backplan.exe) |
+
+[v1.5.0 sürüm notları](https://github.com/Muhammed-Ali-Ktr/Backplan/releases/tag/v1.5.0)
+
+## Ekran görüntüleri
+
+### Ana Sayfa
+
+![Backplan ana sayfası, arama, yön filtreleri ve örnek duvar kâğıdı kütüphanesi](docs/images/ana-sayfa.png)
+
+### Canlı kırpma önizlemesi
+
+Soldaki kırpma çerçevesini hareket ettirdikçe sağdaki önizleme, seçili monitörün en-boy oranında güncellenir.
+
+![Kırpma çerçevesi görsel üzerinde hareket ettikçe dikey monitör önizlemesinin değiştiğini gösteren animasyon](docs/images/canli-kirpma.gif)
+
+### Ayarlar ve geliştirici bilgisi
+
+![Ayarlar ekranında Backplan sürümü, MIT lisans bilgisi ve ZİFT Studio geliştirici kimliği](docs/images/ayarlar.png)
+
 ## Kurulum (önerilen)
 
 1. `dist/Backplan-Setup.exe` dosyasını çalıştırın.
