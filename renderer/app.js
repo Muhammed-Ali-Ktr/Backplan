@@ -105,6 +105,28 @@ function fileUrl(id) {
   return `bp://file/?id=${encodeURIComponent(id)}`;
 }
 
+function needsSmallerPreview(item) {
+  return Math.max(item.width || 0, item.height || 0) > 8192 || item.width * item.height > 40_000_000;
+}
+
+async function loadWallpaperImage(image, item) {
+  const sources = [
+    [`bp://editor/?id=${encodeURIComponent(item.id)}`, "Görsel, önizleme için hazırlandı. Orijinal dosya korunur."],
+    [thumbUrl(item.id), "Orijinal görsel okunamadı. İşlemde kayıtlı önizleme kullanılır ve görüntü daha düşük çözünürlükte olabilir."],
+  ];
+  if (!needsSmallerPreview(item)) sources.unshift([fileUrl(item.id), ""]);
+  for (const [url, note] of sources) {
+    try {
+      image.src = url;
+      await image.decode();
+      return note;
+    } catch {
+      // A different decoder or the existing thumbnail may still be usable.
+    }
+  }
+  throw new Error("Image could not be decoded");
+}
+
 function formatSize(bytes) {
   if (!bytes) return "—";
   if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
@@ -480,6 +502,8 @@ els.wallpaperPreview.addEventListener("keydown", (event) => {
 
 async function applyWallpaper(id) {
   if (els.monitorDialog.open) return;
+  const item = state.store.items.find((entry) => entry.id === id);
+  if (!item) return;
   const image = new Image();
   image.crossOrigin = "anonymous";
   const request = { id, image, drafts: new Map() };
@@ -491,23 +515,34 @@ async function applyWallpaper(id) {
   els.monitorApply.hidden = true;
   els.monitorDialog.showModal();
   try {
-    image.src = fileUrl(id);
-    const [monitors] = await Promise.all([window.backplan.listMonitors(), image.decode()]);
+    const [screens, decoded] = await Promise.allSettled([
+      window.backplan.listMonitors(),
+      loadWallpaperImage(image, item),
+    ]);
     if (!els.monitorDialog.open || state.wallpaperRequest !== request) return;
+    if (screens.status === "rejected") {
+      els.monitorStatus.textContent = "Bağlı monitörler Windows’tan okunamadı. Ekran bağlantısını kontrol edip yeniden deneyin.";
+      return;
+    }
+    const monitors = screens.value;
+    if (decoded.status === "rejected") {
+      els.monitorStatus.textContent = "Bu görsel açılamadı. Dosyayı başka bir görüntüleyicide kontrol edin veya yeniden içe aktarın.";
+      return;
+    }
     request.monitors = monitors;
     if (!monitors.length) {
       els.monitorStatus.textContent = "Windows bağlı bir monitör bildirmedi.";
     } else if (monitors.length === 1) {
-      els.monitorStatus.textContent = monitorDescription(monitors[0]);
+      els.monitorStatus.textContent = [monitorDescription(monitors[0]), decoded.value].filter(Boolean).join(" · ");
       selectWallpaperMonitor(request, monitors[0]);
     } else {
-      els.monitorStatus.textContent = "Görselin uygulanacağı monitörü seçin.";
+      els.monitorStatus.textContent = ["Görselin uygulanacağı monitörü seçin.", decoded.value].filter(Boolean).join(" ");
       renderMonitorChoices(monitors);
       els.monitorOptions.querySelector("input").focus();
     }
   } catch {
     if (state.wallpaperRequest === request) {
-      els.monitorStatus.textContent = "Görsel veya bağlı monitörler okunamadı. İşlemi yeniden deneyin.";
+      els.monitorStatus.textContent = "Duvar kâğıdı önizlemesi hazırlanamadı.";
     }
   }
 }
@@ -576,7 +611,7 @@ function openModal(id) {
   const item = state.store.items.find((i) => i.id === id);
   if (!item) return;
   state.modalId = id;
-  document.getElementById("modalImg").src = fileUrl(id);
+  document.getElementById("modalImg").src = needsSmallerPreview(item) ? thumbUrl(id) : fileUrl(id);
   document.getElementById("modalName").textContent = item.name;
   const metadata = [
     `Boyut: ${formatSize(item.size)}`,

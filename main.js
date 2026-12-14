@@ -54,19 +54,29 @@ function storePaths() {
   };
 }
 
-function wallpaperScript() {
-  if (app.isPackaged) {
-    return path.join(process.resourcesPath, "set-wallpaper.ps1");
-  }
-  return path.join(__dirname, "set-wallpaper.ps1");
+function runWindowsScript(name, args, timeout = 20000) {
+  const directory = app.isPackaged ? process.resourcesPath : __dirname;
+  return execFileAsync(
+    "powershell.exe",
+    ["-NoProfile", "-STA", "-ExecutionPolicy", "Bypass", "-File", path.join(directory, name), ...args],
+    { windowsHide: true, timeout }
+  );
 }
 
 function wallpaperCommand(args) {
-  return execFileAsync(
-    "powershell.exe",
-    ["-NoProfile", "-STA", "-ExecutionPolicy", "Bypass", "-File", wallpaperScript(), ...args],
-    { windowsHide: true, timeout: 20000 }
-  );
+  return runWindowsScript("set-wallpaper.ps1", args);
+}
+
+async function prepareEditorImage(imagePath) {
+  const folder = await fs.mkdtemp(path.join(storePaths().root, "image-preview-"));
+  const output = path.join(folder, "preview.jpg");
+  try {
+    await runWindowsScript("prepare-image.ps1", ["-SourcePath", imagePath, "-OutputPath", output], 45000);
+    return await fs.readFile(output);
+  } finally {
+    await fs.rm(output, { force: true }).catch(console.warn);
+    await fs.rmdir(folder).catch(console.warn);
+  }
 }
 
 async function listMonitors() {
@@ -545,12 +555,21 @@ else app.whenReady().then(async () => {
     const url = new URL(request.url);
     const kind = url.hostname;
     const id = url.searchParams.get("id");
-    if (!id || !["file", "thumb"].includes(kind)) return new Response("missing id", { status: 400 });
+    if (!id || !["file", "thumb", "editor"].includes(kind)) return new Response("missing id", { status: 400 });
     const data = await readStore();
     const item = data.items.find((i) => i.id === id);
     if (!item) return new Response("not found", { status: 404 });
     const file = kind === "thumb" && item.thumbPath && fsSync.existsSync(item.thumbPath) ? item.thumbPath : item.path;
     if (!file || !fsSync.existsSync(file)) return new Response("missing file", { status: 404 });
+    if (kind === "editor") {
+      const headers = { "Access-Control-Allow-Origin": "*", "Content-Type": "image/jpeg" };
+      try {
+        return new Response(await prepareEditorImage(file), { headers });
+      } catch (error) {
+        console.warn("Wallpaper preview conversion failed:", error.code || error.name);
+        return new Response(null, { status: 422, headers });
+      }
+    }
     const response = await net.fetch(pathToFileURL(file).href);
     const headers = new Headers(response.headers);
     headers.set("Access-Control-Allow-Origin", "*");

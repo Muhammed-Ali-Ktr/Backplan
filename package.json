@@ -1,6 +1,6 @@
 {
   "name": "backplan",
-  "version": "1.5.1",
+  "version": "1.5.2",
   "description": "Windows arka plan yöneticisi",
   "author": "Muhammet Ali Kıtır (ZİFT Studio)",
   "license": "MIT",
@@ -34,6 +34,7 @@
     ],
     "extraResources": [
       "set-wallpaper.ps1",
+      "prepare-image.ps1",
       "LICENSE",
       "ASSET-NOTICES.md"
     ],
