@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.log
+/arkaplanlar/
+/assets/catalog/
+/assets/wallpapers/
+/assets/banner.jpg
+/assets/icon-source.jpg

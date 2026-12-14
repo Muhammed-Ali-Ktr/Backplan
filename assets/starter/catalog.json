@@ -1,0 +1,62 @@
+[
+  {
+    "id": "starter-01",
+    "file": "Bakır Pusula.jpg",
+    "thumb": "Bakır Pusula.jpg",
+    "category": "İllüstrasyon ve Tasarım",
+    "width": 766,
+    "height": 337,
+    "sourceBytes": 156618,
+    "sourceHash": "52f5768b475183baef4d6944ae60575978376afe21fa44e41b087e673ae18142",
+    "bytes": 156618,
+    "hash": "52f5768b475183baef4d6944ae60575978376afe21fa44e41b087e673ae18142"
+  },
+  {
+    "id": "starter-02",
+    "file": "Ay Işığında Kamp.jpg",
+    "thumb": "Ay Işığında Kamp.jpg",
+    "category": "Uzay",
+    "width": 766,
+    "height": 337,
+    "sourceBytes": 111195,
+    "sourceHash": "0b6ef881e7c692c6967bbcef13c235f9c21e3ba5f897ba2589bab0cbb527d115",
+    "bytes": 111195,
+    "hash": "0b6ef881e7c692c6967bbcef13c235f9c21e3ba5f897ba2589bab0cbb527d115"
+  },
+  {
+    "id": "starter-03",
+    "file": "Alp Gölü.jpg",
+    "thumb": "Alp Gölü.jpg",
+    "category": "Doğa ve Manzara",
+    "width": 766,
+    "height": 337,
+    "sourceBytes": 112320,
+    "sourceHash": "bfb3fee876cd35a3dfc04d076cc9e569ba005ee0b8b5e4d2ae1d89116dc85bc6",
+    "bytes": 112320,
+    "hash": "bfb3fee876cd35a3dfc04d076cc9e569ba005ee0b8b5e4d2ae1d89116dc85bc6"
+  },
+  {
+    "id": "starter-04",
+    "file": "Mor Dalgalar.jpg",
+    "thumb": "Mor Dalgalar.jpg",
+    "category": "Soyut",
+    "width": 766,
+    "height": 337,
+    "sourceBytes": 64033,
+    "sourceHash": "7cf7aab0f35e4e7b78e4b4fd258e40c2668066666fa091e3ed8be465745a3142",
+    "bytes": 64033,
+    "hash": "7cf7aab0f35e4e7b78e4b4fd258e40c2668066666fa091e3ed8be465745a3142"
+  },
+  {
+    "id": "starter-06",
+    "file": "Neon Şehir.jpg",
+    "thumb": "Neon Şehir.jpg",
+    "category": "Şehir ve Mimari",
+    "width": 766,
+    "height": 338,
+    "sourceBytes": 140664,
+    "sourceHash": "63e61b70fa86b19de16b85eb268819fa2e062d8d7f62769ce49ae56b9204f00c",
+    "bytes": 140664,
+    "hash": "63e61b70fa86b19de16b85eb268819fa2e062d8d7f62769ce49ae56b9204f00c"
+  }
+]

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' bp: data:; style-src 'self' 'unsafe-inline'; script-src 'self'"
+    />
+    <title>Backplan</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="titlebar"><img src="../assets/icon.png" alt="" />Backplan</div>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <img class="brand-logo" src="../assets/icon.png" alt="" />
+          <div>
+            <h1>Backplan</h1>
+            <p>Masaüstünüze yeni bir soluk verin</p>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <button class="nav-item active" data-page="home" type="button">
+            <span data-icon="home"></span><span class="nav-label">Ana Sayfa</span>
+          </button>
+          <button class="nav-item" data-page="favorites" type="button">
+            <span data-icon="heart"></span><span class="nav-label">Favorilerim</span>
+            <span class="count" id="favCount">0</span>
+          </button>
+          <button class="nav-item" data-page="history" type="button">
+            <span data-icon="history"></span><span class="nav-label">Geçmiş</span>
+          </button>
+          <button class="nav-item" data-page="settings" type="button">
+            <span data-icon="settings"></span><span class="nav-label">Ayarlar</span>
+          </button>
+        </nav>
+
+        <button class="promo" id="promoCard" type="button" aria-label="Görsel yükle">
+          <span class="promo-copy">
+            <strong><span data-icon="palette"></span>Kolayca Özelleştir</strong>
+            <small>Beğendiğiniz duvar kâğıtlarını tek tıkla uygulayın.</small>
+          </span>
+          <img class="promo-art" src="../assets/icon.png" alt="" />
+        </button>
+
+        <div class="sidebar-foot">
+          <span data-icon="info"></span>
+          <div>Backplan v<span id="appVersion"></span><br /><small>© 2026 Backplan</small></div>
+        </div>
+      </aside>
+
+      <section class="workspace">
+        <header class="toolbar">
+          <div class="search-wrap">
+            <span class="search-ico" data-icon="search"></span>
+            <input id="search" type="search" aria-label="Duvar kâğıdı ara" placeholder="Duvar kâğıdı ara..." />
+          </div>
+          <button class="btn ghost" id="filterBtn" type="button" aria-controls="filterPanel" aria-expanded="false"><span data-icon="filter"></span>Filtrele <span data-icon="down"></span></button>
+        </header>
+
+        <div id="filterPanel" class="filter-panel hidden">
+          <label>Tür
+            <select id="filterType">
+              <option value="all">Tümü</option>
+              <option value="favorites">Favoriler</option>
+              <option value="jpg">JPG</option>
+              <option value="png">PNG</option>
+              <option value="webp">WEBP</option>
+              <option value="bmp">BMP</option>
+              <option value="gif">GIF</option>
+              <option value="hd">1080p ve üzeri</option>
+            </select>
+          </label>
+          <label>Sırala
+            <select id="sortBy">
+              <option value="newest">En yeni</option>
+              <option value="oldest">En eski</option>
+              <option value="name">Ada göre</option>
+              <option value="resolution">Çözünürlük</option>
+            </select>
+          </label>
+        </div>
+
+        <main class="pages">
+          <section class="page active" id="page-home">
+            <article class="banner" id="banner">
+              <div class="banner-copy">
+                <span class="chip">✦ Backplan</span>
+                <h2>Masaüstünüzü<br />Kişiselleştirin</h2>
+                <p>Binlerce kaliteli duvar kâğıdı arasından size en uygun olanı seçin.</p>
+                <button class="btn primary" id="exploreBtn" type="button"><span data-icon="play"></span>Keşfetmeye Başla</button>
+              </div>
+              <div class="banner-nav">
+                <span id="bannerIndex">1/1</span>
+                <button type="button" id="bannerPrev" aria-label="Önceki banner"><span data-icon="left"></span></button>
+                <button type="button" id="bannerNext" aria-label="Sonraki banner"><span data-icon="right"></span></button>
+              </div>
+            </article>
+
+            <div class="collection-controls">
+              <div id="orientationFilters" class="orientation-filters" role="group" aria-label="Görsel yönü">
+                <button type="button" data-orientation="all" aria-pressed="true">Tümü</button>
+                <button type="button" data-orientation="landscape" aria-pressed="false">Yatay</button>
+                <button type="button" data-orientation="portrait" aria-pressed="false">Dikey</button>
+                <button type="button" data-orientation="square" aria-pressed="false">Kare</button>
+              </div>
+              <label class="category-control">Kategori
+                <select id="categoryFilter">
+                  <option value="all">Tüm kategoriler</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="section-head">
+              <h3><span data-icon="grid"></span><span id="homeHeading">Öne Çıkanlar</span></h3>
+              <div class="library-actions">
+                <button class="btn ghost" id="importBtn" type="button"><span data-icon="plus"></span>Görsel yükle</button>
+                <button class="link" id="seeAllBtn" type="button">Tümünü Gör →</button>
+              </div>
+            </div>
+            <div id="homeEmpty" class="empty hidden">
+              <h2 id="homeEmptyTitle">Henüz duvar kâğıdı yok</h2>
+              <p>Görsellerinizi yükleyin veya sürükleyip bırakın. Sonra tek tıkla masaüstüne uygulayın.</p>
+              <button class="btn primary" id="emptyImport" type="button">Görsel yükle</button>
+            </div>
+            <div class="grid" id="homeGrid"></div>
+          </section>
+
+          <section class="page" id="page-favorites">
+            <div class="section-head"><h3><span data-icon="heart"></span>Favorilerim</h3></div>
+            <div id="favEmpty" class="empty hidden">
+              <h2>Favori yok</h2>
+              <p>Kartlardaki kalp simgesine basarak görselleri favorilere ekleyin.</p>
+            </div>
+            <div class="grid" id="favGrid"></div>
+          </section>
+
+          <section class="page" id="page-history">
+            <div class="section-head"><h3><span data-icon="history"></span>Uygulama geçmişi</h3></div>
+            <div id="histEmpty" class="empty hidden">
+              <h2>Geçmiş boş</h2>
+              <p>Masaüstüne uyguladığınız görseller burada listelenir.</p>
+            </div>
+            <div class="grid" id="histGrid"></div>
+          </section>
+
+          <section class="page" id="page-settings">
+            <div class="section-head"><h3><span data-icon="settings"></span>Ayarlar</h3></div>
+            <div class="settings">
+              <div class="setting">
+                <div>
+                  <strong><label for="themeSelect">Tema</label></strong>
+                  <p>Arayüz renk paleti</p>
+                </div>
+                <select id="themeSelect">
+                  <option value="dark">Koyu (önerilen)</option>
+                  <option value="midnight">Gece mavisi</option>
+                  <option value="oled">OLED siyah</option>
+                </select>
+              </div>
+              <div class="setting">
+                <div>
+                  <strong><label for="scaleSelect">Varsayılan görsel yerleşimi</label></strong>
+                  <p>Bir monitör için henüz yerleşim seçilmediyse kullanılır.</p>
+                </div>
+                <select id="scaleSelect">
+                  <option value="fill">Doldur</option>
+                  <option value="fit">Sığdır</option>
+                  <option value="stretch">Uzat</option>
+                  <option value="center">Ortala</option>
+                  <option value="tile">Döşe</option>
+                </select>
+              </div>
+              <div class="setting">
+                <div>
+                  <strong>Varsayılan görsel klasörü</strong>
+                  <p id="defaultFolderLabel">Seçilmedi</p>
+                </div>
+                <button class="btn ghost" id="pickFolderBtn" type="button">Klasör seç</button>
+              </div>
+              <div class="setting">
+                <div>
+                  <strong>Windows ile başlat</strong>
+                  <p>Oturum açıldığında Backplan açılsın</p>
+                </div>
+                <label class="switch"><input id="startWithWindows" aria-label="Windows ile başlat" type="checkbox" /><span></span></label>
+              </div>
+              <div class="setting">
+                <div>
+                  <strong>Animasyonlar</strong>
+                  <p>Kart ve geçiş efektleri</p>
+                </div>
+                <label class="switch"><input id="animationsToggle" aria-label="Animasyonlar" type="checkbox" checked /><span></span></label>
+              </div>
+              <div class="setting">
+                <div>
+                  <strong>Klasörden içe aktar</strong>
+                  <p>Seçilen klasördeki tüm görselleri kütüphaneye ekler</p>
+                </div>
+                <button class="btn ghost" id="importFolderBtn" type="button">Klasör aktar</button>
+              </div>
+              <div class="about">
+                <strong>Backplan</strong>
+                <p>Windows masaüstü arka plan yöneticisi. Görselleriniz bu bilgisayarda, kullanıcı veri klasöründe saklanır. İnternet bağlantısı gerekmez.</p>
+                <p id="aboutMeta"></p>
+                <p>Kaynak kodu MIT Lisansı ile dağıtılır.</p>
+                <div class="developer-credit">
+                  <img class="developer-mark" src="../assets/brand/zift-mark.png" alt="" />
+                  <div>
+                    <strong>Geliştirici</strong>
+                    <img class="developer-wordmark" src="../assets/brand/zift-studio.png" alt="ZİFT Studio · Muhammet Ali Kıtır" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </section>
+    </div>
+
+    <div id="dropzone" class="dropzone hidden">Görselleri bırakın — kütüphaneye eklenecek</div>
+
+    <dialog id="modal" class="modal" aria-labelledby="modalName">
+      <div class="modal-card">
+        <img id="modalImg" alt="" />
+        <div class="modal-body">
+          <h3 id="modalName"></h3>
+          <ul id="modalMeta"></ul>
+          <div class="modal-actions">
+            <button class="btn primary" id="modalApply" type="button">Uygula</button>
+            <button class="btn ghost" id="modalFav" type="button">Favori</button>
+            <button class="btn danger" id="modalDelete" type="button">Sil</button>
+            <button class="btn ghost" id="modalClose" type="button">Kapat</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="monitorDialog" class="modal monitor-dialog" aria-labelledby="monitorHeading">
+      <form id="monitorForm" class="modal-body">
+        <h3 id="monitorHeading">Duvar kâğıdını ayarla</h3>
+        <p id="monitorStatus" role="status"></p>
+        <fieldset id="monitorOptions" aria-label="Bağlı monitörler" hidden></fieldset>
+        <fieldset id="wallpaperEditor" aria-label="Monitör yerleşimi" hidden>
+          <div class="wallpaper-editor-tools">
+            <label for="monitorLayout">Bu monitördeki yerleşim</label>
+            <select id="monitorLayout">
+              <option value="fill">Doldur</option>
+              <option value="fit">Sığdır</option>
+              <option value="stretch">Uzat</option>
+              <option value="center">Ortala</option>
+              <option value="tile">Döşe</option>
+            </select>
+          </div>
+          <div class="wallpaper-previews">
+            <figure id="cropPanel">
+              <figcaption>Kırpma alanı</figcaption>
+              <div class="wallpaper-preview">
+                <canvas id="wallpaperPreview" aria-label="Kırpma çerçevesi" aria-describedby="cropHelp"></canvas>
+              </div>
+            </figure>
+            <figure>
+              <figcaption>Monitördeki görünüm <span id="monitorPreviewResolution"></span></figcaption>
+              <div class="wallpaper-preview">
+                <canvas id="monitorPreview" aria-label="Seçili monitörde duvar kâğıdının görünümü"></canvas>
+              </div>
+            </figure>
+          </div>
+          <div id="cropControls" class="crop-tools">
+            <small id="cropHelp">Çerçeveyi sürükleyin veya ok tuşlarıyla taşıyın. Çerçevenin oranı monitöre sabittir.</small>
+            <div class="crop-adjust">
+              <label for="cropZoom">Yakınlaştır</label>
+              <input id="cropZoom" type="range" min="1" max="3" step="0.01" value="1" />
+              <button type="button" id="cropReset" class="btn ghost">Ortala</button>
+            </div>
+          </div>
+        </fieldset>
+        <div class="modal-actions">
+          <button class="btn primary" id="monitorApply" type="submit" hidden>Uygula</button>
+          <button class="btn ghost" id="monitorCancel" type="button">Vazgeç</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="menu" class="menu hidden"></div>
+    <div id="toast" class="toast hidden" role="status"></div>
+    <script src="wallpaper-layout.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
